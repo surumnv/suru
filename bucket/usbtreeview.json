@@ -23,6 +23,7 @@
             "UsbTreeView"
         ]
     ],
+    "pre_install": "if (!(Test-Path \"$dir\\UsbTreeView.ini\")) { New-Item -Path \"$dir\\UsbTreeView.ini\" -ItemType File | Out-Null }",
     "persist": [
         "UsbTreeView.ini"
     ],
