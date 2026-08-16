@@ -19,10 +19,14 @@
     "shortcuts": [
         [
             "ModernContextMenuManager.exe",
-            "ModernContextMenuManager"
+            "Modern Context Menu Manager"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://api.github.com/repos/cnbluefire/ModernContextMenuManager/releases",
+        "jsonpath": "$[*].assets[*].browser_download_url",
+        "regex": "download/([\\d.]+)/"
+    },
     "autoupdate": {
         "url": "https://github.com/cnbluefire/ModernContextMenuManager/releases/download/$version/release.zip",
         "architecture": {
