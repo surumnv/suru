@@ -1,0 +1,9 @@
+{
+  "version": "1.2.1",
+  "description": "Display, copy, delete, export, rename, duplicate, and register Windows file type ProgIDs.",
+  "homepage": "https://kolbi.cz/blog/2024/06/05/progidtool-display-delete-export-and-register-file-type-progids/",
+  "license": "Freeware",
+  "url": "https://kolbi.cz/ProgIDTool.zip",
+  "hash": "187d009c0d7cb132206726ba09832d98980ee2357794693cf77492f4a9dfb0b6",
+  "bin": "ProgIDTool\\ProgIDTool.exe"
+}

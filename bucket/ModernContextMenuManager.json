@@ -1,0 +1,44 @@
+{
+    "version": "0.0.6",
+    "description": "Windows11 Modern Context Menu Manager",
+    "homepage": "https://github.com/cnbluefire/ModernContextMenuManager",
+    "license": "MIT",
+    "url": "https://github.com/cnbluefire/ModernContextMenuManager/releases/download/0.0.6/release.zip",
+    "hash": "9ef736289b4faaf153ebebbb97cfd896bac4b69403cd92a5ac8e0644fb5d0900",
+    "architecture": {
+        "64bit": {
+            "extract_dir": "x64"
+        },
+        "32bit": {
+            "extract_dir": "x86"
+        },
+        "arm64": {
+            "extract_dir": "arm64"
+        }
+    },
+    "shortcuts": [
+        [
+            "ModernContextMenuManager.exe",
+            "ModernContextMenuManager"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/cnbluefire/ModernContextMenuManager/releases/download/$version/release.zip",
+        "architecture": {
+            "64bit": {
+                "extract_dir": "x64"
+            },
+            "32bit": {
+                "extract_dir": "x86"
+            },
+            "arm64": {
+                "extract_dir": "arm64"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/cnbluefire/ModernContextMenuManager/releases/tags/$version",
+            "regex": "\"name\":\\s*\"$basename\"[\\s\\S]*?\"digest\":\\s*\"sha256:($sha256)\""
+        }
+    }
+}
