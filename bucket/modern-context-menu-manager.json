@@ -22,11 +22,7 @@
             "Modern Context Menu Manager"
         ]
     ],
-    "checkver": {
-        "github": "https://api.github.com/repos/cnbluefire/ModernContextMenuManager/releases",
-        "jsonpath": "$[*].assets[*].browser_download_url",
-        "regex": "download/([\\d.]+)/"
-    },
+    "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/cnbluefire/ModernContextMenuManager/releases/download/$version/release.zip",
         "architecture": {
@@ -39,10 +35,6 @@
             "arm64": {
                 "extract_dir": "arm64"
             }
-        },
-        "hash": {
-            "url": "https://github.com/cnbluefire/ModernContextMenuManager/releases/tags/$version",
-            "regex": "\"name\":\\s*\"$basename\"[\\s\\S]*?\"digest\":\\s*\"sha256:($sha256)\""
         }
     }
 }
