@@ -1,5 +1,11 @@
 {
-    "version": "230830",
+    "##": [
+        "WHY PINNED: this build cold-starts in well under a second. Do NOT bump, and do NOT add checkver/autoupdate (Excavator would rewrite the pin).",
+        "The URL path says 230830 but the files are 230905. Kakao overwrote the /Version/230830/ slot on 2023-09-08 (identical Last-Modified for both architectures). Each installer's version resource reads FileVersion=v230905, Comments='PotPlayer Setup File (2023-09-08 9:23:44)' for 64bit and 9:23:38 for 32bit. No /Version/230905/ path exists -- 404 for both architectures. Do not 'fix' the URL to match the version.",
+        "PotPlayer's About dialog shows 230905(1.7.21999) / 'Sep 5 2023 09:19:39'. That date is the compile-time string baked into PotPlayer64.dll; the DLL's PE link timestamp is 2023-09-08 00:22:17 UTC. Compiled once on 09-05, re-protected (WinLicense) and repackaged on 09-08.",
+        "A second, different v230905 binary exists at videohelp.com/download/PotPlayerSetup64-230905.exe -- the original 2023-09-05 upload, sha256 68c5c6c14a22903ea851523f7aa5f6b295aa6417d4e454f290d98de04b00c760, 1064 bytes larger, different packer output. Not used here: the CDN copy is the one actually tested for startup speed, and it covers both architectures."
+    ],
+    "version": "230905",
     "description": "Highly customizable media player",
     "homepage": "https://potplayer.daum.net",
     "license": {
@@ -44,7 +50,7 @@
         "    'CheckAutoUpdate=0'",
         "    'FastAutoUpdate=0'",
         ")",
-        "# Disable automatic updates for all PotPlayer executables",
+        "# Create the ini files first so persist hard-links them as files instead of creating directories",
         "'PotPlayer.ini', 'PotPlayer64.ini', 'PotPlayerMini.ini', 'PotPlayerMini64.ini' | ForEach-Object {",
         "    if (-not (Test-Path \"$persist_dir\\$_\")) {",
         "        info \"File $_ does not exist. Creating...\"",
@@ -69,8 +75,6 @@
         "PotPlayerMini64.ini"
     ],
     "notes": [
-        "Deliberately pinned to the archival 230830 build for fast startup; later builds regress.",
-        "Auto-update is disabled through the persisted *.ini files. Do not re-enable it, or PotPlayer will upgrade itself out of this pin.",
-        "checkver/autoupdate are intentionally omitted so Excavator cannot rewrite this pinned manifest."
+        "File associations live in HKLM\\SOFTWARE\\Classes and point at apps\\potplayer-230905\\current. If the app is renamed or moved, re-run 'PotPlayer64.exe /RegisterAll' and 'PotPlayerMini64.exe /RegisterAll' from an ELEVATED shell -- unelevated they exit 0 and silently write nothing, leaving every association pointing at the old path."
     ]
 }
