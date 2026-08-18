@@ -1,5 +1,5 @@
 {
-    "version": "260114-1.7.22775",
+    "version": "250909",
     "description": "Highly customizable media player",
     "homepage": "https://potplayer.daum.net",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/surumnv/suru/releases/download/archivedBestVersion/PotPlayerSetup64-260114.1.7.22775.exe#/dl.7z",
-            "hash": "8be7bfe57308a5f62191b10f2d25f7bf85e459f9963bd129b61cff9faa08fcae",
+            "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/250909/PotPlayerSetup64.exe#/dl.7z",
+            "hash": "1063f1159fc846acb54223a1055df024b51639ede61fd3ebd5a0e6fdddb497e7",
             "shortcuts": [
                 [
                     "PotPlayer64.exe",
@@ -17,6 +17,20 @@
                 ],
                 [
                     "PotPlayerMini64.exe",
+                    "PotPlayer Mini"
+                ]
+            ]
+        },
+        "32bit": {
+            "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/250909/PotPlayerSetup.exe#/dl.7z",
+            "hash": "564ecf6a028c36981cc5eee938697b42028ced26bf9466738b786996594bd37e",
+            "shortcuts": [
+                [
+                    "PotPlayer.exe",
+                    "PotPlayer"
+                ],
+                [
+                    "PotPlayerMini.exe",
                     "PotPlayer Mini"
                 ]
             ]
@@ -65,5 +79,19 @@
         "PotPlayer64.ini",
         "PotPlayerMini.ini",
         "PotPlayerMini64.ini"
-    ]
+    ],
+    "checkver": {
+        "url": "https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html",
+        "regex": "\\[(\\d+)\\]"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup64.exe#/dl.7z"
+            },
+            "32bit": {
+                "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup.exe#/dl.7z"
+            }
+        }
+    }
 }
