@@ -37,18 +37,18 @@
         }
     },
     "pre_install": [
-        "Remove-Item \"$dir\\`$*\" -Force -Recurse",
-        "$CONT = @(",
+        "Remove-Item -Path \"$dir\\`$*\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "$cfg = @(",
         "    '[Settings]'",
         "    'AutoUpdateStart=0'",
         "    'CheckAutoUpdate=0'",
         "    'FastAutoUpdate=0'",
         ")",
-        "    # Set Configs for all executables",
-        "foreach ($f in @('PotPlayerMini64.ini', 'PotPlayerMini.ini', 'PotPlayer64.ini', 'PotPlayer.ini')) {",
-        "    if (-not (Test-Path \"$persist_dir\\$f\")) {",
-        "        Write-Host 'File' $f 'does not exists. Creating' -f Yellow",
-        "        Set-Content \"$dir\\$f\" $CONT -Encoding Ascii",
+        "# Disable automatic updates for all PotPlayer executables",
+        "'PotPlayer.ini', 'PotPlayer64.ini', 'PotPlayerMini.ini', 'PotPlayerMini64.ini' | ForEach-Object {",
+        "    if (-not (Test-Path \"$persist_dir\\$_\")) {",
+        "        info \"File $_ does not exist. Creating...\"",
+        "        Set-Content -Path \"$dir\\$_\" -Value $cfg -Encoding Ascii",
         "    }",
         "}"
     ],
@@ -68,18 +68,9 @@
         "PotPlayerMini.ini",
         "PotPlayerMini64.ini"
     ],
-    "checkver": {
-        "url": "https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html",
-        "regex": "\\[(\\d+)\\]"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup64.exe#/dl.7z"
-            },
-            "32bit": {
-                "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/$version/PotPlayerSetup.exe#/dl.7z"
-            }
-        }
-    }
+    "notes": [
+        "Deliberately pinned to the archival 230830 build for fast startup; later builds regress.",
+        "Auto-update is disabled through the persisted *.ini files. Do not re-enable it, or PotPlayer will upgrade itself out of this pin.",
+        "checkver/autoupdate are intentionally omitted so Excavator cannot rewrite this pinned manifest."
+    ]
 }
