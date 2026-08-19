@@ -1,0 +1,26 @@
+{
+    "version": "0.7.3.2210",
+    "description": "MPC Video Renderer is a free and open-source video renderer for DirectShow. ",
+    "homepage": "https://github.com/Aleksoid1978/VideoRenderer",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/Aleksoid1978/VideoRenderer/releases/download/0.7.3/MpcVideoRenderer-0.7.3.2210.zip",
+    "hash": "8c337db66dd60af09644aea87a91627c8383db4e3fae607c67cb8f591a45ba16",
+    "architecture": {
+        "64bit": {
+            "installer": {
+                "script": "Start-Process -FilePath \"$dir\\Install_MPCVR_64.cmd\" -Verb RunAs"
+            },
+            "uninstaller": {
+                "script": "Start-Process -FilePath \"$dir\\Uninstall_MPCVR_64.cmd\" -Verb RunAs"
+            }
+        },
+        "32bit": {
+            "installer": {
+                "script": "Start-Process -FilePath \"$dir\\Install_MPCVR_32.cmd\" -Verb RunAs"
+            },
+            "uninstaller": {
+                "script": "Start-Process -FilePath \"$dir\\Uninstall_MPCVR_32.cmd\" -Verb RunAs"
+            }
+        }
+    }
+}

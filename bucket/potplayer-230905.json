@@ -75,6 +75,6 @@
         "PotPlayerMini64.ini"
     ],
     "notes": [
-        "File associations live in HKLM\\SOFTWARE\\Classes and point at apps\\potplayer-230905\\current. If the app is renamed or moved, re-run 'PotPlayer64.exe /RegisterAll' and 'PotPlayerMini64.exe /RegisterAll' from an ELEVATED shell -- unelevated they exit 0 and silently write nothing, leaving every association pointing at the old path."
+        "Run 'PotPlayer64.exe /RegisterAll' and 'PotPlayerMini64.exe /RegisterAll' to register file associations."
     ]
 }
